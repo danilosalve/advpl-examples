@@ -1,0 +1,37 @@
+#include "tlpp-core.th"
+
+namespace custom.danilo.salve
+
+/*/{Protheus.doc} DsVariant
+Exemplo de uso da variadic
+@type function
+@version 1.0
+@author Danilo Salve
+@since 28/12/2026
+@param xParam, variadic, parametro variavel
+/*/
+function DsVariant(xParam as variadic)
+	Local nIndex := 0 as integer
+	Local xValue as variant
+
+	If Valtype(xParam) == "U"
+		conout( "sem parametros variadic!" )
+	Else
+		for nIndex := 1 to xParam:vCount // Percorre todas as posições dos parametros
+			conout(" Parametro variadic '" + cValToChar(nIndex) + "': " + cValToChar(xParam:vArgs[nIndex]) )
+            xValue := xParam:vArgs[nIndex] // Obtem o valor do parametro
+
+            If ValType(xParam:vArgs[nIndex]) == "A"
+                conout("Parametro do tipo Array")
+            ElseIf ValType(xParam:vArgs[nIndex]) == "C"
+                conout("Parametro do tipo Character")
+            ElseIf ValType(xParam:vArgs[nIndex]) == "D"
+                conout("Parametro do tipo Data")
+            ElseIf ValType(xParam:vArgs[nIndex]) == "L"
+                conout("Parametro do tipo Booleano")
+            ElseIf ValType(xParam:vArgs[nIndex]) == "N"
+                conout("Parametro do tipo Númerico")
+            EndIF
+		next
+	EndIf
+return 
